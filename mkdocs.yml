@@ -1,0 +1,82 @@
+site_name: ffmpeg-mcp
+site_description: AI video editor MCP server powered by FFmpeg. Auto captions, Reels / Shorts / TikTok formatting, beat-synced cuts, jump cuts, transitions, music and one-call video production for Claude, Cursor and any MCP client.
+site_url: https://yubraaj11.github.io/ffmpeg-mcp/
+repo_url: https://github.com/yubraaj11/ffmpeg-mcp
+repo_name: yubraaj11/ffmpeg-mcp
+edit_uri: edit/main/docs/
+copyright: MIT licensed. Montserrat font under the SIL Open Font License.
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Tools:
+      - Overview: tools/index.md
+      - Basic FFmpeg tools: tools/basic.md
+      - Creator editing tools: tools/creator.md
+      - Full video production: tools/production.md
+  - Composition reference: composition.md
+  - FAQ: faq.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yubraaj11/ffmpeg-mcp
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/ffmpeg-mcp-studio/

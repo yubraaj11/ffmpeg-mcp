@@ -65,7 +65,7 @@ dependencies = [
 Homepage = "https://github.com/yubraaj11/ffmpeg-mcp"
 Repository = "https://github.com/yubraaj11/ffmpeg-mcp"
 Issues = "https://github.com/yubraaj11/ffmpeg-mcp/issues"
-Documentation = "https://github.com/yubraaj11/ffmpeg-mcp#readme"
+Documentation = "https://yubraaj11.github.io/ffmpeg-mcp/"
 
 [project.scripts]
 ffmpeg-mcp-studio = "ffmpeg_mcp.main:main"
@@ -88,6 +88,9 @@ dev = [
     "ipykernel>=6.30.1",
     "pytest>=9.2.0",
     "ruff>=0.12.11",
+]
+docs = [
+    "mkdocs-material>=9.5",
 ]
 
 [tool.ruff]

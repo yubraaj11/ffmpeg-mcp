@@ -1,6 +1,6 @@
 <div align="center">
 
-![ffmpeg-mcp: AI video editor MCP server powered by FFmpeg](https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/statics/ffmpeg-mcp.png)
+<img src="statics/banner.gif" alt="ffmpeg-mcp: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
 
 # ffmpeg-mcp 🎬⚡
 
@@ -12,7 +12,10 @@
 uvx ffmpeg-mcp-studio   # that's it - add it to your MCP client (see Quick Start)
 ```
 
+📖 **Documentation: [yubraaj11.github.io/ffmpeg-mcp](https://yubraaj11.github.io/ffmpeg-mcp/)**
+
 [![PyPI](https://img.shields.io/pypi/v/ffmpeg-mcp-studio.svg)](https://pypi.org/project/ffmpeg-mcp-studio/)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-22c55e.svg)](https://yubraaj11.github.io/ffmpeg-mcp/)
 [![CI](https://github.com/yubraaj11/ffmpeg-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/yubraaj11/ffmpeg-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-server-black.svg)](https://modelcontextprotocol.io)
@@ -238,6 +241,7 @@ uv sync --frozen
 | [PyPI: `ffmpeg-mcp-studio`](https://pypi.org/project/ffmpeg-mcp-studio/) | The package that `uvx ffmpeg-mcp-studio` downloads and runs |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ffmpeg-mcp) | `io.github.yubraaj11/ffmpeg-mcp`, which clients and directories discover servers from |
 | [mcprush](https://mcprush.com/to/ffmpeg-mcp-studio?ref=badge) | Directory listing |
+| [Documentation](https://yubraaj11.github.io/ffmpeg-mcp/) | Guides, tool reference and the full composition spec |
 | [GitHub](https://github.com/yubraaj11/ffmpeg-mcp) | Source code, issues and releases |
 
 The config goes in your MCP client:
@@ -318,7 +322,7 @@ Contributions are very welcome! Adding a tool is roughly:
 2. Export it from `ffmpeg_mcp/services/__init__.py`.
 3. Register it in `main.py` with `mcp.tool(name_or_fn=your_tool)`.
 
-Please run the linter and tests before opening a PR:
+See the [contributing guide](https://yubraaj11.github.io/ffmpeg-mcp/contributing/) for the full setup, including how to preview the docs locally. Please run the linter and tests before opening a PR:
 
 ```bash
 uv run ruff check .
