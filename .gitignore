@@ -42,3 +42,6 @@ notebooks/
 # Build artifacts
 dist/
 build/
+
+# MkDocs build output
+site/
