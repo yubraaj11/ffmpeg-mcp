@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="statics/banner.gif" alt="ffmpeg-mcp: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
+<img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/statics/banner.gif" alt="ffmpeg-mcp: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
 
 # ffmpeg-mcp 🎬⚡
 
