@@ -7,8 +7,6 @@ hide:
 
 <div class="fm-home" markdown>
 
-![ffmpeg-mcp](assets/banner.gif){ .fm-banner }
-
 ```bash
 uvx ffmpeg-mcp-studio
 ```

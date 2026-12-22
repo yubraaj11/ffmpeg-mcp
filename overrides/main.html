@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {% set card = "https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/statics/social-card.png" %}
+  {% set card_title = config.site_name if page and page.is_homepage else (page.title ~ " - " ~ config.site_name if page else config.site_name) %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ card_title | striptags }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  <meta property="og:image" content="{{ card }}">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block content %}
+  {% set banner_alt = "ffmpeg-mcp: Edit, caption and produce videos just by asking." %}
+  <a class="fm-banner" href="{{ nav.homepage.url | url }}">
+    <img src="{{ 'assets/banner-light.svg' | url }}#only-light" alt="{{ banner_alt }}" width="1280" height="360">
+    <img src="{{ 'assets/banner-dark.svg' | url }}#only-dark" alt="{{ banner_alt }}" width="1280" height="360">
+  </a>
+  {{ super() }}
+{% endblock %}

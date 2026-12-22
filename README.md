@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/statics/banner.gif" alt="ffmpeg-mcp: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/banner-dark.svg">
+  <img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/banner-light.svg" alt="ffmpeg-mcp: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
+</picture>
 
 # ffmpeg-mcp
 
@@ -285,7 +288,7 @@ ffmpeg_mcp/
 tests/                   # pytest suite on synthetic media
 docs/                    # documentation site (MkDocs)
 brand/                   # logo, icon and banner sources (SVG + PNG)
-statics/                 # README banner and social cards
+statics/                 # animated banner and social cards
 server.json              # MCP Registry manifest
 ```
 
@@ -357,7 +360,8 @@ Writing about or listing ffmpeg-mcp? Use the files in [`brand/`](https://github.
 | [`logo-dark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/logo-dark.svg) | Full logo on dark backgrounds |
 | [`mark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/mark.svg) | The mark on its own |
 | [`icon.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/icon.svg), [`icon-512.png`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/icon-512.png) | App icons and directory listings |
-| [`banner.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.svg), [`banner.png`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.png) | Headers and link previews |
+| [`banner-light.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner-light.svg), [`banner-dark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner-dark.svg) | Wide page headers, light and dark |
+| [`banner.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.svg), [`banner.png`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.png) | Link previews |
 
 ---
 

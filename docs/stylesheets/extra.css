@@ -115,13 +115,18 @@
   color: #fff;
 }
 
-/* Home page */
-.fm-home .fm-banner {
-  width: 100%;
-  border: 1px solid var(--fm-line);
-  border-radius: 12px;
+/* Banner above every page */
+.fm-banner {
+  display: block;
+  margin-bottom: 1.2rem;
 }
 
+.fm-banner img {
+  width: 100%;
+  height: auto;
+}
+
+/* Home page */
 .fm-home .fm-lead {
   font-size: 1.15em;
   color: var(--md-default-fg-color--light);
