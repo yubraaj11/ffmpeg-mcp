@@ -8,7 +8,7 @@ copyright: MIT licensed. Montserrat font under the SIL Open Font License.
 
 theme:
   name: material
-  logo: assets/logo.png
+  logo: assets/logo.svg
   favicon: assets/favicon.png
   font:
     text: Inter
