@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/statics/banner.gif" alt="ffmpeg-mcp: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
 
-# ffmpeg-mcp 🎬⚡
+# ffmpeg-mcp
 
 **The AI video editor for Claude, Cursor and every MCP client. Edit, caption and produce videos just by asking.**
 
@@ -15,7 +15,7 @@ uvx ffmpeg-mcp-studio   # that's it - add it to your MCP client (see Quick Start
 📖 **Documentation: [yubraaj11.github.io/ffmpeg-mcp](https://yubraaj11.github.io/ffmpeg-mcp/)**
 
 [![PyPI](https://img.shields.io/pypi/v/ffmpeg-mcp-studio.svg)](https://pypi.org/project/ffmpeg-mcp-studio/)
-[![Docs](https://img.shields.io/badge/docs-mkdocs-22c55e.svg)](https://yubraaj11.github.io/ffmpeg-mcp/)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-2A7F3B.svg)](https://yubraaj11.github.io/ffmpeg-mcp/)
 [![CI](https://github.com/yubraaj11/ffmpeg-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/yubraaj11/ffmpeg-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-server-black.svg)](https://modelcontextprotocol.io)
@@ -283,6 +283,9 @@ ffmpeg_mcp/
 ├── configs/             # colored logging setup
 └── exceptions/          # structured error messages
 tests/                   # pytest suite on synthetic media
+docs/                    # documentation site (MkDocs)
+brand/                   # logo, icon and banner sources (SVG + PNG)
+statics/                 # README banner and social cards
 server.json              # MCP Registry manifest
 ```
 
@@ -336,6 +339,25 @@ uv run pytest
 3. The **Release** workflow checks the versions match, builds, publishes to PyPI (using the `PYPI_API_TOKEN` secret) and then to the MCP Registry.
 
 Found a bug or have an idea? [Open an issue](https://github.com/yubraaj11/ffmpeg-mcp/issues) — and if this project saves you from another `ffmpeg` man-page dive, consider leaving a ⭐.
+
+---
+
+## 🎨 Brand
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/logo-light.svg" alt="ffmpeg-mcp logo" width="280">
+</picture>
+
+Writing about or listing ffmpeg-mcp? Use the files in [`brand/`](https://github.com/yubraaj11/ffmpeg-mcp/tree/main/brand):
+
+| File | Use it for |
+| --- | --- |
+| [`logo-light.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/logo-light.svg) | Full logo on light backgrounds |
+| [`logo-dark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/logo-dark.svg) | Full logo on dark backgrounds |
+| [`mark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/mark.svg) | The mark on its own |
+| [`icon.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/icon.svg), [`icon-512.png`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/icon-512.png) | App icons and directory listings |
+| [`banner.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.svg), [`banner.png`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.png) | Headers and link previews |
 
 ---
 
