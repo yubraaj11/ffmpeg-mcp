@@ -24,6 +24,7 @@ keywords = [
     "auto-captions",
     "subtitles",
     "whisper",
+    "tinyasr",
     "speech-to-text",
     "instagram-reels",
     "youtube-shorts",
@@ -49,8 +50,8 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
+    "aioasr==0.4.0",
     "colorlog>=6.9.0",
-    "faster-whisper>=1.2.1",
     "fastmcp>=2.11.3",
     "ffmpeg-python>=0.2.0",
     "librosa>=1.0.1",
@@ -60,6 +61,9 @@ dependencies = [
     "soundfile>=0.14.0",
     "tqdm>=4.67.1",
 ]
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.2.1"]
 
 [project.urls]
 Homepage = "https://github.com/yubraaj11/ffmpeg-mcp"

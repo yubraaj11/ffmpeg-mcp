@@ -3,6 +3,22 @@ revision = 3
 requires-python = ">=3.12"
 
 [[package]]
+name = "aioasr"
+version = "0.4.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c4/1c/a836679537e1e49c6ef74cb87c5848c5f8ef438039e26bffd1e4d7d0aece/aioasr-0.4.0.tar.gz", hash = "sha256:711379c3ecd440b49d0a3e398cd49f82780c8fb840764b3b93f7ae1f6caa847c", size = 529681, upload-time = "2026-12-29T17:06:02.256Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0c/59/10028104a07fafc2c62a64b93b429d93a998d4f116e023ccd7b03dbb090c/aioasr-0.4.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:f03b54cd2c905b76d4336c14ec28bc723a45b267c0b8de0a526292b91456aae9", size = 1707412, upload-time = "2026-12-29T17:05:48.467Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/e3/945d544141dc26ad89c85f9795e6dbaa7508be3049ca8c0e4c8744806d77/aioasr-0.4.0-cp310-abi3-macosx_11_0_x86_64.whl", hash = "sha256:0329da51846c6f518d1cfa41e8372f4a014842e8f5825d418e22ee82e873f3c0", size = 1889482, upload-time = "2026-12-29T17:05:49.954Z" },
+    { url = "https://files.pythonhosted.org/packages/07/b4/c90dba0fadff466a7531ff181410a66f54bfc5ed8c3e9f409cadce9a5e65/aioasr-0.4.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:31ed2dee74221a169eb90ae02a65ac46529347f05136e613b4a64f0f5a59658c", size = 1766776, upload-time = "2026-12-29T17:05:51.269Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/fd/d410bd8cc8c6dc67499ac8374311fd2e18704ea79d7d42f0c10c958205be/aioasr-0.4.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:985f679d2a69ed84321ffef4b8a861095b62e48400da7c3f3c8e9733bbb7481d", size = 1982168, upload-time = "2026-12-29T17:05:53.427Z" },
+    { url = "https://files.pythonhosted.org/packages/67/58/4d9b8182cc1b53b43d19bba80fd2578cb1fa405d282e658dafc85dbfe84f/aioasr-0.4.0-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:0da3a52e664e7957f64a9ab5c182f12633de18b653c1b39e9f13f7a7600aaeee", size = 1828113, upload-time = "2026-12-29T17:05:55.21Z" },
+    { url = "https://files.pythonhosted.org/packages/72/0b/07398043dc0cbdd745408eebe7911bad35ba1e7a5f668f2917b6d46864c8/aioasr-0.4.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:2eb07d00b3644c1cdfdc18b706632349787b06d6b36069879f78b010049a482e", size = 2057436, upload-time = "2026-12-29T17:05:56.836Z" },
+    { url = "https://files.pythonhosted.org/packages/70/c6/45f6b75099d16a7222f16577fe0ff84b52dc5e1de7b48df4496b4eb36928/aioasr-0.4.0-cp310-abi3-win_amd64.whl", hash = "sha256:1f88c779f0faddb3ae611ee5b657fa1ecdf12e2696537bff7f52cccd9bb394a5", size = 2037124, upload-time = "2026-12-29T17:05:58.743Z" },
+    { url = "https://files.pythonhosted.org/packages/03/74/7b71c81898c14a4a2088d216653bce005aa34300b2e51fb100c6b03a984b/aioasr-0.4.0-cp310-abi3-win_arm64.whl", hash = "sha256:b365c5603bef190d2c80710c949dc1e971f782dfa142145c32e0787d2126048f", size = 1818207, upload-time = "2026-12-29T17:06:00.82Z" },
+]
+
+[[package]]
 name = "annotated-types"
 version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -466,8 +482,8 @@ name = "ffmpeg-mcp-studio"
 version = "0.2.0"
 source = { editable = "." }
 dependencies = [
+    { name = "aioasr" },
     { name = "colorlog" },
-    { name = "faster-whisper" },
     { name = "fastmcp" },
     { name = "ffmpeg-python" },
     { name = "librosa" },
@@ -476,6 +492,11 @@ dependencies = [
     { name = "pydantic" },
     { name = "soundfile" },
     { name = "tqdm" },
+]
+
+[package.optional-dependencies]
+whisper = [
+    { name = "faster-whisper" },
 ]
 
 [package.dev-dependencies]
@@ -490,8 +511,9 @@ docs = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aioasr", specifier = "==0.4.0" },
     { name = "colorlog", specifier = ">=6.9.0" },
-    { name = "faster-whisper", specifier = ">=1.2.1" },
+    { name = "faster-whisper", marker = "extra == 'whisper'", specifier = ">=1.2.1" },
     { name = "fastmcp", specifier = ">=2.11.3" },
     { name = "ffmpeg-python", specifier = ">=0.2.0" },
     { name = "librosa", specifier = ">=1.0.1" },
@@ -501,6 +523,7 @@ requires-dist = [
     { name = "soundfile", specifier = ">=0.14.0" },
     { name = "tqdm", specifier = ">=4.67.1" },
 ]
+provides-extras = ["whisper"]
 
 [package.metadata.requires-dev]
 dev = [

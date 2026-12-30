@@ -1,6 +1,10 @@
+import asyncio
 import logging
 import os
 import threading
+from concurrent.futures import ThreadPoolExecutor
+from importlib.util import find_spec
+from typing import Literal
 
 import ffmpeg
 
@@ -8,11 +12,23 @@ from ffmpeg_mcp.core.runner import run
 
 logger = logging.getLogger(__name__)
 
+TranscriptionEngine = Literal['auto', 'tinyasr', 'whisper']
+
+WHISPER_INSTALL_HINT = 'Whisper is not installed. Install it with: pip install "ffmpeg-mcp-studio[whisper]"'
+
+_SENTENCE_END = ('.', '!', '?', '…', '。', '！', '？', '؟', '।')
+_MAX_CUE_SECONDS = 7.0
+_MAX_CUE_CHARS = 84
+
 _MODELS: dict[str, object] = {}
 _LOCK = threading.Lock()
 
 
-def _model(size: str):
+class _TinyASRLanguageError(ValueError):
+	"""TinyASR does not support the language, or could not tell which one is spoken."""
+
+
+def _whisper_model(size: str):
 	with _LOCK:
 		if size not in _MODELS:
 			from faster_whisper import WhisperModel  # heavy import, only when needed
@@ -22,24 +38,92 @@ def _model(size: str):
 		return _MODELS[size]
 
 
+def whisper_available() -> bool:
+	return find_spec('faster_whisper') is not None
+
+
 def extract_speech_wav(media_path: str, out_path: str) -> str:
 	run(ffmpeg.input(media_path).audio.output(out_path, ac=1, ar=16000, acodec='pcm_s16le'), 'audio extraction')
 	return out_path
 
 
-def transcribe(media_path: str, work_dir: str, model_size: str = 'base', language: str | None = None) -> dict:
+def _merge_joined(raw_words) -> list[dict]:
 	"""
-	Transcribe speech with word-level timestamps.
+	Attach tokens that continue the previous word (TinyASR marks them with `join`).
 
-	Returns {language, duration, text, words: [{word, start, end}], segments: [{start, end, text}]}.
+	Languages written without spaces join nearly every token; there only punctuation is attached, so that
+	captions can still be split and highlighted token by token.
 	"""
-	wav = extract_speech_wav(media_path, os.path.join(work_dir, 'speech_16k.wav'))
+	followers = [w for w in raw_words[1:] if w.text.strip()[:1].isalnum()]
+	spaced = sum(w.join for w in followers) * 2 <= len(followers)
+	words: list[dict] = []
+	for w in raw_words:
+		token = w.text.strip()
+		if not token:
+			continue
+		if words and w.join and (spaced or not any(c.isalnum() for c in token)):
+			words[-1]['word'] += token
+			words[-1]['end'] = round(w.end, 3)
+		else:
+			words.append({'word': token, 'start': round(w.start, 3), 'end': round(w.end, 3)})
+	return words
+
+
+def _split_cues(raw_words) -> list[dict]:
+	"""Split one stretch of speech into subtitle-sized segments. TinyASR itself only splits on pauses."""
+	cues: list[dict] = []
+	current = None
+	for w in raw_words:
+		if not w.text.strip():
+			continue
+		if (
+			current is None
+			or not w.join
+			and (
+				current['text'].endswith(_SENTENCE_END)
+				or w.end - current['start'] > _MAX_CUE_SECONDS
+				or len(current['text']) + len(w.text) >= _MAX_CUE_CHARS
+			)
+			# Without spaces every token is joined, so a length limit has to be allowed to break there too.
+			or w.join
+			and w.text.strip()[0].isalnum()
+			and (w.end - current['start'] > _MAX_CUE_SECONDS or len(current['text']) + len(w.text) > _MAX_CUE_CHARS)
+		):
+			current = {'start': round(w.start, 3), 'end': round(w.end, 3), 'text': w.text.strip()}
+			cues.append(current)
+		else:
+			current['text'] += w.text if w.join else ' ' + w.text
+			current['end'] = round(w.end, 3)
+	return cues
+
+
+def _transcribe_tinyasr(wav: str, language: str | None) -> dict:
+	import aioasr
+
+	# aioasr is async only, and MCP tools may already run inside an event loop, so give it a thread of its own.
+	try:
+		with ThreadPoolExecutor(max_workers=1) as pool:
+			result = pool.submit(lambda: asyncio.run(aioasr.recognize(wav, language=language))).result()
+	except aioasr.LanguageError as e:
+		raise _TinyASRLanguageError(f'TinyASR: {e}') from e
+	return {
+		'language': result.language,
+		'duration': round(result.duration, 3),
+		'text': result.text,
+		'words': [w for seg in result.segments for w in _merge_joined(seg.words)],
+		'segments': [cue for seg in result.segments for cue in _split_cues(seg.words)],
+	}
+
+
+def _transcribe_whisper(wav: str, model_size: str, language: str | None) -> dict:
+	if not whisper_available():
+		raise ValueError(WHISPER_INSTALL_HINT)
 	import soundfile
 
 	samples, _ = soundfile.read(wav, dtype='float32')  # decode ourselves; avoids faster-whisper's PyAV decoder
 	if samples.size == 0:
 		raise ValueError('The media has no audio to transcribe')
-	model = _model(model_size)
+	model = _whisper_model(model_size)
 	segments_iter, info = model.transcribe(samples, word_timestamps=True, vad_filter=True, language=language)
 	words, segments = [], []
 	for seg in segments_iter:
@@ -55,6 +139,41 @@ def transcribe(media_path: str, work_dir: str, model_size: str = 'base', languag
 		'words': words,
 		'segments': segments,
 	}
+
+
+def transcribe(
+	media_path: str,
+	work_dir: str,
+	engine: TranscriptionEngine = 'auto',
+	model_size: str | None = None,
+	language: str | None = None,
+) -> dict:
+	"""
+	Transcribe speech with word-level timestamps.
+
+	"auto" uses TinyASR, and Whisper when a model_size is given or TinyASR cannot handle the language.
+
+	Returns {engine, language, duration, text, words: [{word, start, end}], segments: [{start, end, text}]}.
+	"""
+	if engine not in ('auto', 'tinyasr', 'whisper'):
+		raise ValueError(f'Unknown engine "{engine}". Use auto, tinyasr or whisper')
+	if engine == 'tinyasr' and model_size:
+		raise ValueError('model_size only applies to Whisper. Omit it, or use engine="whisper"')
+	use_whisper = engine == 'whisper' or bool(model_size)
+	if use_whisper and not whisper_available():
+		raise ValueError(f'{WHISPER_INSTALL_HINT}. Or omit engine and model_size to use TinyASR')
+
+	wav = extract_speech_wav(media_path, os.path.join(work_dir, 'speech_16k.wav'))
+	if not use_whisper:
+		try:
+			return {'engine': 'tinyasr', **_transcribe_tinyasr(wav, language)}
+		except _TinyASRLanguageError as e:
+			if engine == 'tinyasr':
+				raise
+			if not whisper_available():
+				raise ValueError(f'{e}. Pass a supported language, or use Whisper. {WHISPER_INSTALL_HINT}') from e
+			logger.warning(f'{e}. Falling back to Whisper.')
+	return {'engine': 'whisper', **_transcribe_whisper(wav, model_size or 'base', language)}
 
 
 def _fmt_srt_time(t: float) -> str:

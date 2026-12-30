@@ -103,7 +103,10 @@ class Captions(BaseModel):
 	transcript_path: str | None = Field(
 		default=None, description='Use this transcript (.json from transcribe_audio, or .srt) instead of auto-transcribing'
 	)
-	model_size: str = Field(default='base', description='faster-whisper model: tiny, base, small, medium, large-v3')
+	engine: Literal['auto', 'tinyasr', 'whisper'] = Field(
+		default='auto', description='auto = TinyASR, or Whisper when model_size is set or TinyASR lacks the language'
+	)
+	model_size: str | None = Field(default=None, description='Whisper only: tiny, base, small, medium, large-v3')
 	language: str | None = Field(default=None, description='ISO code, e.g. "en"; None = auto-detect')
 
 

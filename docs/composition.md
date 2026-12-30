@@ -132,7 +132,8 @@ Times are seconds from the clip's trimmed start, before speed changes. Give eith
 | `words_per_line` | int | `3` | 1 to 8 |
 | `position` | string | `caption` | |
 | `transcript_path` | string | `null` | A `.json` from `transcribe_audio`, or an `.srt`, instead of auto-transcribing |
-| `model_size` | string | `base` | `tiny`, `base`, `small`, `medium`, `large-v3` |
+| `engine` | string | `auto` | `auto`, `tinyasr`, `whisper`; see [engines](getting-started.md#speech-to-text-engines) |
+| `model_size` | string | `null` | Whisper only: `tiny`, `base`, `small`, `medium`, `large-v3` |
 | `language` | string | `null` | ISO code such as `en`; `null` auto-detects |
 
 ## Music

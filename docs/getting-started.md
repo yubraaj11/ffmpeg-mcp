@@ -130,6 +130,41 @@ Where each client keeps its config:
 !!! tip "Long renders"
     Captions and full compositions can take a minute or more. If your client has a tool timeout, raise it (for example `"timeout": 600` in Cline).
 
+## Speech-to-text engines
+
+Captions and transcripts run on your machine with one of two engines:
+
+| | TinyASR | Whisper |
+| --- | --- | --- |
+| Install | Included | Optional `whisper` extra |
+| First download | About 30–40 MB per language group | About 145 MB for `base`, more for larger models |
+| Languages | [73](https://github.com/AYMENJD/aioasr/blob/main/aioasr/_languages.py) | About 100, including Nepali, Swahili, Tagalog and Welsh, which TinyASR lacks |
+| Model sizes | One | `tiny`, `base`, `small`, `medium`, `large-v3` |
+
+To install both:
+
+```bash
+uvx --from "ffmpeg-mcp-studio[whisper]" ffmpeg-mcp-studio
+# or
+pip install "ffmpeg-mcp-studio[whisper]"
+```
+
+In an MCP client config, set the arguments to:
+
+```json
+"args": ["--from", "ffmpeg-mcp-studio[whisper]", "ffmpeg-mcp-studio"]
+```
+
+`transcribe_audio`, `add_captions` and the composition `captions` block take an `engine`:
+
+- `auto` (default): TinyASR. Whisper is used instead when you set `model_size`, or when it is installed and TinyASR doesn't support the language or can't detect it.
+- `tinyasr`: always TinyASR.
+- `whisper`: always Whisper, with the `base` model unless you set `model_size`.
+
+!!! note "Upgrading from 0.2"
+
+    Whisper used to be the only engine and is now optional. Calls that set `model_size` need the `whisper` extra.
+
 ## Where outputs go
 
 | Setting | Output folder |
@@ -155,4 +190,4 @@ Restart your client, then try:
 > *"Make a 15-second beat-synced montage of everything in `~/trip/` to `song.mp3`, starting at the drop at 0:42."*
 
 !!! note
-    All paths passed to the tools must be absolute local paths. The first caption run downloads the faster-whisper model (about 145 MB for `base`).
+    All paths passed to the tools must be absolute local paths. The first caption run downloads a [speech model](#speech-to-text-engines).

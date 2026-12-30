@@ -2,7 +2,11 @@
 
 ## How do I add captions or subtitles with Claude?
 
-Install the server, then ask: *"Add karaoke captions to `/path/talk.mp4`"*. It transcribes locally with Whisper (`add_captions`) and burns in word-synced captions. Use `transcribe_audio` if you only want an `.srt` file.
+Install the server, then ask: *"Add karaoke captions to `/path/talk.mp4`"*. It transcribes locally with TinyASR or Whisper (`add_captions`) and burns in word-synced captions. Use `transcribe_audio` if you only want an `.srt` file.
+
+## Should I use TinyASR or Whisper?
+
+Start with TinyASR: it is included and has a small download. Add Whisper if you need a language TinyASR lacks, or want a larger model such as `large-v3`. See [Speech-to-text engines](getting-started.md#speech-to-text-engines).
 
 ## Can it make Instagram Reels, YouTube Shorts or TikToks?
 
@@ -10,7 +14,7 @@ Yes. `make_reel_from_clips`, `talking_head_reel` and `beat_sync_montage` output 
 
 ## Does it upload my videos anywhere?
 
-No. Everything, speech-to-text included, runs locally with FFmpeg. The Whisper model is downloaded once from Hugging Face.
+No. Everything, speech-to-text included, runs locally with FFmpeg. The speech model is downloaded once from Hugging Face.
 
 ## Which MCP clients does it work with?
 
@@ -22,7 +26,7 @@ Yes. Install `ffmpeg` (it includes `ffprobe`) and make sure it is on your `PATH`
 
 ## A render timed out in my client
 
-Captions and full compositions can take a minute or more, and the first caption run also downloads the Whisper model. Raise the client's tool timeout, for example `"timeout": 600` in Cline.
+Captions and full compositions can take a minute or more, and the first caption run also downloads the speech model. Raise the client's tool timeout, for example `"timeout": 600` in Cline.
 
 ## Where are my files?
 

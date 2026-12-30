@@ -9,7 +9,7 @@
 
 **The AI video editor for Claude, Cursor and every MCP client. Edit, caption and produce videos just by asking.**
 
-`ffmpeg-mcp` is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that turns **FFmpeg** into an AI video editing toolkit your LLM can drive. It covers **automatic captions and subtitles** (local Whisper speech-to-text), **Instagram Reels, YouTube Shorts and TikTok** formatting, **beat-synced montages**, **jump cuts**, punch-in zooms, speed ramps, transitions, colour grading, background music with ducking, and **one-call video production** from raw clips to an upload-ready MP4. It also has the classic tools: clip, crop, scale, overlay, concatenate, extract frames and audio, and make GIFs. No command-line flags to memorize.
+`ffmpeg-mcp` is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that turns **FFmpeg** into an AI video editing toolkit your LLM can drive. It covers **automatic captions and subtitles** (local speech-to-text with TinyASR or Whisper), **Instagram Reels, YouTube Shorts and TikTok** formatting, **beat-synced montages**, **jump cuts**, punch-in zooms, speed ramps, transitions, colour grading, background music with ducking, and **one-call video production** from raw clips to an upload-ready MP4. It also has the classic tools: clip, crop, scale, overlay, concatenate, extract frames and audio, and make GIFs. No command-line flags to memorize.
 
 ```bash
 uvx ffmpeg-mcp-studio   # that's it - add it to your MCP client (see Quick Start)
@@ -90,8 +90,8 @@ FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp` hand
 | --- | --- | --- |
 | `reframe_video` | Convert to 9:16 / 1:1 / 4:5 / 16:9 | `target_format`, `mode` (`crop` / `blur_fill` / `pad`), `focus_x?`, `focus_y?` |
 | `add_text_overlay` | Styled, auto-wrapped title or label with an animation | `text`, `start_time`, `duration?`, `style`, `position`, `animation` |
-| `transcribe_audio` | Local speech-to-text with word timestamps (faster-whisper) → `.json` + `.srt` | `input_media_path`, `model_size="base"`, `language?` |
-| `add_captions` | Burned-in word-synced captions (karaoke highlight, one word at a time, phrases) | `style`, `mode`, `words_per_line`, `transcript_path?` |
+| `transcribe_audio` | Local speech-to-text with word timestamps (TinyASR, or optional Whisper) → `.json` + `.srt` | `input_media_path`, `engine="auto"`, `model_size?`, `language?` |
+| `add_captions` | Burned-in word-synced captions (karaoke highlight, one word at a time, phrases) | `style`, `mode`, `words_per_line`, `transcript_path?`, `engine="auto"`, `model_size?`, `language?` |
 | `change_speed` | Constant speed, slow-mo segments or gradual speed ramps (pitch preserved) | `speed?` or `speed_ramp: [{start, end, speed \| speed_start+speed_end}]` |
 | `apply_zoom` | Punch-in zooms and ken-burns push | `zooms: [{start, end, zoom, center_x, center_y, ease}]`, `ken_burns?` |
 | `apply_color_filter` | Looks: `warm`, `cool`, `vintage`, `bw`, `vivid`, `cinematic`, `matte`, `moody`, or a `.cube` LUT | `preset?`, `lut_path?`, `intensity` |
@@ -132,7 +132,7 @@ Example `render_composition` spec:
 
 Times: clip `start`/`end` and `speed_ramp` are in source seconds; `zoom` is in seconds within the clip's output; text/image overlays are on the final timeline. Auto-generated transcripts are saved to the `transcripts/` folder in the output directory. Fix any misheard words in the JSON and pass it back as `captions.transcript_path`.
 
-> Text and captions are rendered with Pillow using the bundled [Montserrat](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/ffmpeg_mcp/assets/fonts/OFL.txt) font, so they work even on FFmpeg builds without `libass`/`freetype`. The first caption run downloads the faster-whisper model (~145 MB for `base`).
+> Text and captions are rendered with Pillow using the bundled [Montserrat](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/ffmpeg_mcp/assets/fonts/OFL.txt) font, so they work even on FFmpeg builds without `libass`/`freetype`. The first caption run downloads a TinyASR model (~30–40 MB per language group), or the Whisper model if you use that engine (~145 MB for `base`).
 
 ---
 
@@ -207,6 +207,18 @@ claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
 </details>
 
 To run the latest unreleased code straight from GitHub: `uvx --from git+https://github.com/yubraaj11/ffmpeg-mcp ffmpeg-mcp-studio`. You can also `pip install ffmpeg-mcp-studio` and run `ffmpeg-mcp-studio`.
+
+#### Speech-to-text: TinyASR or Whisper
+
+TinyASR is included and used by default. To add Whisper as well, install the `whisper` extra:
+
+```bash
+uvx --from "ffmpeg-mcp-studio[whisper]" ffmpeg-mcp-studio
+# or
+pip install "ffmpeg-mcp-studio[whisper]"
+```
+
+In an MCP client config, use `"args": ["--from", "ffmpeg-mcp-studio[whisper]", "ffmpeg-mcp-studio"]`. See [choosing an engine](https://yubraaj11.github.io/ffmpeg-mcp/getting-started/#speech-to-text-engines) for when each one is used.
 
 ### Option B: run from source (for development)
 
@@ -301,13 +313,13 @@ Every tool returns either the output file path or a structured JSON error (`stat
 ## ❓ FAQ
 
 **How do I add automatic captions or subtitles to a video with Claude?**
-Install the server, then ask: *"Add karaoke captions to `/path/talk.mp4`"*. It transcribes locally with Whisper (`add_captions`) and burns in word-synced captions. Use `transcribe_audio` if you only want an `.srt` file.
+Install the server, then ask: *"Add karaoke captions to `/path/talk.mp4`"*. It transcribes locally with TinyASR or Whisper (`add_captions`) and burns in word-synced captions. Use `transcribe_audio` if you only want an `.srt` file.
 
 **Can it make Instagram Reels, YouTube Shorts or TikToks?**
 Yes. `make_reel_from_clips`, `talking_head_reel` and `beat_sync_montage` output 1080×1920 videos, and `export_for_platform` produces upload-ready files (H.264/AAC, fast-start, −14 LUFS) for `instagram_reel`, `tiktok`, `youtube_shorts` and more.
 
 **Does it upload my videos anywhere?**
-No. Everything, including speech-to-text, runs locally with FFmpeg. Only the Whisper model is downloaded once from Hugging Face.
+No. Everything, including speech-to-text, runs locally with FFmpeg. Only the speech model is downloaded once from Hugging Face.
 
 **Which MCP clients does it work with?**
 Any client that supports stdio MCP servers: Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Continue, Zed and others.
@@ -377,7 +389,8 @@ Writing about or listing ffmpeg-mcp? Use the files in [`brand/`](https://github.
 - [`ffmpeg-python`](https://github.com/kkroening/ffmpeg-python) — Python bindings for FFmpeg
 - [`pydantic`](https://docs.pydantic.dev/) — data validation
 - [`colorlog`](https://github.com/borntyping/python-colorlog) — colored logs
-- [`faster-whisper`](https://github.com/SYSTRAN/faster-whisper) — local speech-to-text for captions
+- [`aioasr`](https://github.com/AYMENJD/aioasr) — runs [TinyASR](https://github.com/dkaraush/tinyasr), the default local speech-to-text for captions
+- [`faster-whisper`](https://github.com/SYSTRAN/faster-whisper) — optional second speech-to-text engine
 - [`librosa`](https://librosa.org/) — beat tracking
 - [`Pillow`](https://python-pillow.org/) — title and caption rendering
 </content>
