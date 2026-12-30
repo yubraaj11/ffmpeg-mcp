@@ -1,6 +1,6 @@
 ---
 title: "All 29 video editing tools"
-description: "The 29 tools in the ffmpeg-mcp server: basic FFmpeg operations, creator edits such as captions and jump cuts, and one-call video production."
+description: "The 29 tools in the ffmpeg-mcp-studio server: basic FFmpeg operations, creator edits such as captions and jump cuts, and one-call video production."
 ---
 
 # Tools overview

@@ -5,14 +5,14 @@ description: "Turn a 16:9 video into a vertical 9:16 Reel, YouTube Short or TikT
 
 # Convert a landscape video to vertical for Reels, Shorts and TikTok
 
-Turn a 16:9 recording into a 1080 × 1920 video by asking your AI assistant. `ffmpeg-mcp` reframes and exports it with FFmpeg on your computer.
+Turn a 16:9 recording into a 1080 × 1920 video by asking your AI assistant. `ffmpeg-mcp-studio` reframes and exports it with FFmpeg on your computer.
 
 ## Before you start
 
 Install [FFmpeg](https://ffmpeg.org/download.html) and [uv](https://docs.astral.sh/uv/), then add the server to your client. In Claude Code:
 
 ```bash
-claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
+claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio
 ```
 
 For Claude Desktop, Cursor, Windsurf and Cline, see [Getting started](../getting-started.md#add-it-to-your-mcp-client).

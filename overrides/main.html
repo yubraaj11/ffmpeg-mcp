@@ -6,7 +6,7 @@
 {% endblock %}
 
 {% block extrahead %}
-  {% set card = "https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/statics/social-card.png" %}
+  {% set card = "https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp-studio/main/statics/social-card.png" %}
   {% set card_title = page.meta.title if page and page.meta and page.meta.title else config.site_name %}
   {% set card_text = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
   <meta property="og:type" content="website">
@@ -23,8 +23,8 @@
   {{ {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "ffmpeg-mcp",
-    "alternateName": "ffmpeg-mcp-studio",
+    "name": "ffmpeg-mcp-studio",
+    "alternateName": ["FFmpeg MCP Studio", "ffmpeg-mcp"],
     "description": card_text,
     "url": config.site_url,
     "image": card,
@@ -32,7 +32,7 @@
     "operatingSystem": "macOS, Linux, Windows",
     "license": "https://opensource.org/license/mit",
     "downloadUrl": "https://pypi.org/project/ffmpeg-mcp-studio/",
-    "sameAs": ["https://github.com/yubraaj11/ffmpeg-mcp", "https://pypi.org/project/ffmpeg-mcp-studio/"],
+    "sameAs": ["https://github.com/yubraaj11/ffmpeg-mcp-studio", "https://pypi.org/project/ffmpeg-mcp-studio/"],
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
   } | tojson }}
   </script>
@@ -40,7 +40,7 @@
 {% endblock %}
 
 {% block content %}
-  {% set banner_alt = "ffmpeg-mcp: Edit, caption and produce videos just by asking." %}
+  {% set banner_alt = "ffmpeg-mcp-studio: Edit, caption and produce videos just by asking." %}
   <a class="fm-banner" href="{{ nav.homepage.url | url }}">
     <img src="{{ 'assets/banner-light.svg' | url }}#only-light" alt="{{ banner_alt }}" width="1280" height="360">
     <img src="{{ 'assets/banner-dark.svg' | url }}#only-dark" alt="{{ banner_alt }}" width="1280" height="360">

@@ -1,26 +1,26 @@
-# ffmpeg-mcp
+# ffmpeg-mcp-studio
 
 > Free, open-source (MIT) MCP server that lets AI assistants such as Claude and Cursor edit video with FFmpeg. It has 29 tools for captions, vertical reframing, jump cuts, montages, music and export. Rendering and speech-to-text run on the user's computer.
 
 - PyPI package: `ffmpeg-mcp-studio`. Run it with `uvx ffmpeg-mcp-studio`
-- Claude Code: `claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio`
+- Claude Code: `claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio`
 - Requires Python 3.12+ and FFmpeg on the PATH. Tools take absolute local file paths
-- Source: https://github.com/yubraaj11/ffmpeg-mcp
+- Source: https://github.com/yubraaj11/ffmpeg-mcp-studio
 
 ## Guides
 
-- [Add captions to a video with Claude](https://yubraaj11.github.io/ffmpeg-mcp/guides/add-captions-to-video/): Add animated, word-synced captions to a video by asking Claude or Cursor. Speech is transcribed on your computer, with no upload, and you can fix misheard words.
-- [Convert landscape video to 9:16 for Reels, Shorts and TikTok](https://yubraaj11.github.io/ffmpeg-mcp/guides/landscape-to-vertical-video/): Turn a 16:9 video into a vertical 9:16 Reel, YouTube Short or TikTok with Claude and FFmpeg. Crop, blurred background or padding, exported ready to upload.
-- [Remove silence from a video and make jump cuts](https://yubraaj11.github.io/ffmpeg-mcp/guides/remove-silence-from-video/): Cut pauses and dead air out of a video automatically with Claude and FFmpeg. Set the noise level, shortest pause and padding for clean jump cuts, all on your computer.
-- [Make a beat-synced video montage with AI](https://yubraaj11.github.io/ffmpeg-mcp/guides/beat-synced-montage/): Cut video clips and photos to the beat of a song by asking Claude or Cursor. Beat detection, cuts and downbeat zooms are handled locally with FFmpeg and librosa.
-- [Edit a talking-head video into a Reel with AI](https://yubraaj11.github.io/ffmpeg-mcp/guides/edit-talking-head-video/): Turn one talking-to-camera recording into a vertical Reel or Short with captions, jump cuts, punch-in zooms and quiet music, using Claude and FFmpeg on your computer.
+- [Add captions to a video with Claude](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/add-captions-to-video/): Add animated, word-synced captions to a video by asking Claude or Cursor. Speech is transcribed on your computer, with no upload, and you can fix misheard words.
+- [Convert landscape video to 9:16 for Reels, Shorts and TikTok](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/landscape-to-vertical-video/): Turn a 16:9 video into a vertical 9:16 Reel, YouTube Short or TikTok with Claude and FFmpeg. Crop, blurred background or padding, exported ready to upload.
+- [Remove silence from a video and make jump cuts](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/remove-silence-from-video/): Cut pauses and dead air out of a video automatically with Claude and FFmpeg. Set the noise level, shortest pause and padding for clean jump cuts, all on your computer.
+- [Make a beat-synced video montage with AI](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/beat-synced-montage/): Cut video clips and photos to the beat of a song by asking Claude or Cursor. Beat detection, cuts and downbeat zooms are handled locally with FFmpeg and librosa.
+- [Edit a talking-head video into a Reel with AI](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/edit-talking-head-video/): Turn one talking-to-camera recording into a vertical Reel or Short with captions, jump cuts, punch-in zooms and quiet music, using Claude and FFmpeg on your computer.
 
 ## Reference
 
-- [Install the FFmpeg MCP server in Claude, Cursor or Cline](https://yubraaj11.github.io/ffmpeg-mcp/getting-started/): Set up ffmpeg-mcp in Claude Desktop, Claude Code, Cursor, Windsurf or Cline with one uvx command, then edit videos by asking. Runs on macOS, Linux and Windows.
-- [JSON video timeline reference](https://yubraaj11.github.io/ffmpeg-mcp/composition/): Every field of the render_composition timeline: clips, speed ramps, zooms, transitions, captions, text overlays, music and platform export, rendered with FFmpeg.
-- [FAQ: AI video editing with Claude and FFmpeg](https://yubraaj11.github.io/ffmpeg-mcp/faq/): Answers about ffmpeg-mcp: privacy, supported MCP clients, captions, Reels and Shorts, TinyASR or Whisper, timeouts and where output files go.
-- [All 29 video editing tools](https://yubraaj11.github.io/ffmpeg-mcp/tools/): The 29 tools in the ffmpeg-mcp server: basic FFmpeg operations, creator edits such as captions and jump cuts, and one-call video production.
-- [Basic FFmpeg tools: cut, crop, scale, join, GIF](https://yubraaj11.github.io/ffmpeg-mcp/tools/basic/): MCP tools for everyday FFmpeg jobs: clip, crop, upscale, overlay, join with transitions, extract frames or audio, and make GIFs from Claude or Cursor.
-- [Caption, reframe, zoom and jump-cut tools](https://yubraaj11.github.io/ffmpeg-mcp/tools/creator/): MCP tools for creator edits: animated captions, 9:16 reframing, titles, zooms, speed ramps, colour looks, ducked music, jump cuts and platform export.
-- [Make Reels, montages and talking-head videos](https://yubraaj11.github.io/ffmpeg-mcp/tools/production/): One-call MCP tools that turn raw clips into a finished Reel, beat-synced montage or captioned talking-head video, rendered locally with FFmpeg.
+- [Install the FFmpeg MCP server in Claude, Cursor or Cline](https://yubraaj11.github.io/ffmpeg-mcp-studio/getting-started/): Set up ffmpeg-mcp-studio in Claude Desktop, Claude Code, Cursor, Windsurf or Cline with one uvx command, then edit videos by asking. Runs on macOS, Linux and Windows.
+- [JSON video timeline reference](https://yubraaj11.github.io/ffmpeg-mcp-studio/composition/): Every field of the render_composition timeline: clips, speed ramps, zooms, transitions, captions, text overlays, music and platform export, rendered with FFmpeg.
+- [FAQ: AI video editing with Claude and FFmpeg](https://yubraaj11.github.io/ffmpeg-mcp-studio/faq/): Answers about ffmpeg-mcp-studio: privacy, supported MCP clients, captions, Reels and Shorts, TinyASR or Whisper, timeouts and where output files go.
+- [All 29 video editing tools](https://yubraaj11.github.io/ffmpeg-mcp-studio/tools/): The 29 tools in the ffmpeg-mcp-studio server: basic FFmpeg operations, creator edits such as captions and jump cuts, and one-call video production.
+- [Basic FFmpeg tools: cut, crop, scale, join, GIF](https://yubraaj11.github.io/ffmpeg-mcp-studio/tools/basic/): MCP tools for everyday FFmpeg jobs: clip, crop, upscale, overlay, join with transitions, extract frames or audio, and make GIFs from Claude or Cursor.
+- [Caption, reframe, zoom and jump-cut tools](https://yubraaj11.github.io/ffmpeg-mcp-studio/tools/creator/): MCP tools for creator edits: animated captions, 9:16 reframing, titles, zooms, speed ramps, colour looks, ducked music, jump cuts and platform export.
+- [Make Reels, montages and talking-head videos](https://yubraaj11.github.io/ffmpeg-mcp-studio/tools/production/): One-call MCP tools that turn raw clips into a finished Reel, beat-synced montage or captioned talking-head video, rendered locally with FFmpeg.

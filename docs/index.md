@@ -16,13 +16,11 @@ uvx ffmpeg-mcp-studio
 [Get started](getting-started.md){ .md-button .md-button--primary }
 [Tools](tools/index.md){ .md-button }
 [PyPI](https://pypi.org/project/ffmpeg-mcp-studio/){ .md-button }
-[GitHub](https://github.com/yubraaj11/ffmpeg-mcp){ .md-button }
+[GitHub](https://github.com/yubraaj11/ffmpeg-mcp-studio){ .md-button }
 
 </div>
 
-The project is **ffmpeg-mcp**; the package on PyPI is **[`ffmpeg-mcp-studio`](https://pypi.org/project/ffmpeg-mcp-studio/)**.
-
-`ffmpeg-mcp` is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that turns **FFmpeg** into a video editing toolkit your LLM can drive.
+`ffmpeg-mcp-studio` is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that turns **FFmpeg** into a video editing toolkit your LLM can drive.
 
 - **Captions, locally.** Word-synced karaoke captions and `.srt` subtitles, transcribed on your machine with TinyASR or [optional Whisper](getting-started.md#speech-to-text-engines).
 - **Reels, Shorts, TikTok.** Reframe to 9:16, 1:1 or 4:5 and export upload-ready files at −14 LUFS.
@@ -70,4 +68,4 @@ The model picks the right tools and calls them in order. Each tool is a small, v
 | [PyPI: `ffmpeg-mcp-studio`](https://pypi.org/project/ffmpeg-mcp-studio/) | The package that `uvx ffmpeg-mcp-studio` and `pip install ffmpeg-mcp-studio` install |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ffmpeg-mcp) | Listed as `io.github.yubraaj11/ffmpeg-mcp` |
 | [mcprush](https://mcprush.com/to/ffmpeg-mcp-studio?ref=badge) | Directory listing |
-| [GitHub](https://github.com/yubraaj11/ffmpeg-mcp) | Source code, issues and releases |
+| [GitHub](https://github.com/yubraaj11/ffmpeg-mcp-studio) | Source code, issues and releases |

@@ -5,14 +5,14 @@ description: "Turn one talking-to-camera recording into a vertical Reel or Short
 
 # Edit a talking-head video into a Reel or Short
 
-Turn one recording of yourself talking to camera into a finished vertical video with a single request. `ffmpeg-mcp` crops it, adds captions and zooms, and can cut the pauses and add music.
+Turn one recording of yourself talking to camera into a finished vertical video with a single request. `ffmpeg-mcp-studio` crops it, adds captions and zooms, and can cut the pauses and add music.
 
 ## Before you start
 
 Install [FFmpeg](https://ffmpeg.org/download.html) and [uv](https://docs.astral.sh/uv/), then add the server to your client. In Claude Code:
 
 ```bash
-claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
+claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio
 ```
 
 For Claude Desktop, Cursor, Windsurf and Cline, see [Getting started](../getting-started.md#add-it-to-your-mcp-client).

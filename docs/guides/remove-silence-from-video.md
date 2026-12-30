@@ -5,14 +5,14 @@ description: "Cut pauses and dead air out of a video automatically with Claude a
 
 # Remove silence from a video automatically
 
-Cut the pauses out of a talking video by asking your AI assistant. `ffmpeg-mcp` finds the quiet parts, removes them and joins the rest into tight jump cuts, on your computer.
+Cut the pauses out of a talking video by asking your AI assistant. `ffmpeg-mcp-studio` finds the quiet parts, removes them and joins the rest into tight jump cuts, on your computer.
 
 ## Before you start
 
 Install [FFmpeg](https://ffmpeg.org/download.html) and [uv](https://docs.astral.sh/uv/), then add the server to your client. In Claude Code:
 
 ```bash
-claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
+claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio
 ```
 
 For Claude Desktop, Cursor, Windsurf and Cline, see [Getting started](../getting-started.md#add-it-to-your-mcp-client).

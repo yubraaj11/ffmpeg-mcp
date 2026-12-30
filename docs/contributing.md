@@ -1,17 +1,17 @@
 ---
 title: "Contributing"
-description: "How to set up ffmpeg-mcp for development, run the tests, add a new FFmpeg tool to the MCP server and publish a release."
+description: "How to set up ffmpeg-mcp-studio for development, run the tests, add a new FFmpeg tool to the MCP server and publish a release."
 ---
 
 # Contributing
 
-Contributions are welcome. [Open an issue](https://github.com/yubraaj11/ffmpeg-mcp/issues) for bugs and ideas.
+Contributions are welcome. [Open an issue](https://github.com/yubraaj11/ffmpeg-mcp-studio/issues) for bugs and ideas.
 
 ## Development setup
 
 ```bash
-git clone https://github.com/yubraaj11/ffmpeg-mcp.git
-cd ffmpeg-mcp
+git clone https://github.com/yubraaj11/ffmpeg-mcp-studio.git
+cd ffmpeg-mcp-studio
 uv sync --frozen
 ```
 
