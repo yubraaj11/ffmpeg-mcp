@@ -1,6 +1,6 @@
 [project]
 name = "ffmpeg-mcp-studio"
-version = "0.3.0"
+version = "0.3.1"
 description = "AI video editor MCP server powered by FFmpeg: auto captions, Instagram Reels / YouTube Shorts / TikTok formatting, beat-synced cuts, jump cuts, transitions, music and one-call video production for Claude, Cursor and any MCP client."
 readme = "README.md"
 license = "MIT"
