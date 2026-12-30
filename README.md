@@ -62,6 +62,14 @@ FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp` hand
 - **Batch content repurposing**: turn landscape YouTube footage into 9:16 TikTok/Reels/Shorts with blurred-background fill.
 - **Everyday FFmpeg chores**: trim, crop, scale, GIFs, frame grabs and audio extraction, by just asking.
 
+### Step-by-step guides
+
+- [Add captions to a video with Claude](https://yubraaj11.github.io/ffmpeg-mcp/guides/add-captions-to-video/)
+- [Convert landscape video to 9:16 for Reels, Shorts and TikTok](https://yubraaj11.github.io/ffmpeg-mcp/guides/landscape-to-vertical-video/)
+- [Remove silence from a video and make jump cuts](https://yubraaj11.github.io/ffmpeg-mcp/guides/remove-silence-from-video/)
+- [Make a beat-synced video montage with AI](https://yubraaj11.github.io/ffmpeg-mcp/guides/beat-synced-montage/)
+- [Edit a talking-head video into a Reel with AI](https://yubraaj11.github.io/ffmpeg-mcp/guides/edit-talking-head-video/)
+
 ---
 
 ## 🛠️ Available Tools

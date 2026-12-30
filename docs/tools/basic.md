@@ -1,3 +1,8 @@
+---
+title: "Basic FFmpeg tools: cut, crop, scale, join, GIF"
+description: "MCP tools for everyday FFmpeg jobs: clip, crop, upscale, overlay, join with transitions, extract frames or audio, and make GIFs from Claude or Cursor."
+---
+
 # Basic FFmpeg tools
 
 Single operations on one or more files. `?` marks optional parameters.

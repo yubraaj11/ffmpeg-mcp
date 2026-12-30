@@ -1,3 +1,8 @@
+---
+title: "FAQ: AI video editing with Claude and FFmpeg"
+description: "Answers about ffmpeg-mcp: privacy, supported MCP clients, captions, Reels and Shorts, TinyASR or Whisper, timeouts and where output files go."
+---
+
 # FAQ
 
 ## How do I add captions or subtitles with Claude?

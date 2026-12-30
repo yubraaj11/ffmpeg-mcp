@@ -1,3 +1,8 @@
+---
+title: "All 29 video editing tools"
+description: "The 29 tools in the ffmpeg-mcp server: basic FFmpeg operations, creator edits such as captions and jump cuts, and one-call video production."
+---
+
 # Tools overview
 
 The server exposes 29 tools in three groups. You don't call them yourself: your MCP client's model reads their descriptions and picks the right ones for your request.

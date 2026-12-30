@@ -1,3 +1,8 @@
+---
+title: "Contributing"
+description: "How to set up ffmpeg-mcp for development, run the tests, add a new FFmpeg tool to the MCP server and publish a release."
+---
+
 # Contributing
 
 Contributions are welcome. [Open an issue](https://github.com/yubraaj11/ffmpeg-mcp/issues) for bugs and ideas.

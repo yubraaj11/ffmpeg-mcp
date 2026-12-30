@@ -1,3 +1,8 @@
+---
+title: "Caption, reframe, zoom and jump-cut tools"
+description: "MCP tools for creator edits: animated captions, 9:16 reframing, titles, zooms, speed ramps, colour looks, ducked music, jump cuts and platform export."
+---
+
 # Creator editing tools
 
 Each tool applies one effect to one file. They share their filter code with the [composition renderer](../composition.md), so an effect looks the same either way.
