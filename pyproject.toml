@@ -66,10 +66,10 @@ dependencies = [
 whisper = ["faster-whisper>=1.2.1"]
 
 [project.urls]
-Homepage = "https://github.com/yubraaj11/ffmpeg-mcp"
-Repository = "https://github.com/yubraaj11/ffmpeg-mcp"
-Issues = "https://github.com/yubraaj11/ffmpeg-mcp/issues"
-Documentation = "https://yubraaj11.github.io/ffmpeg-mcp/"
+Homepage = "https://github.com/yubraaj11/ffmpeg-mcp-studio"
+Repository = "https://github.com/yubraaj11/ffmpeg-mcp-studio"
+Issues = "https://github.com/yubraaj11/ffmpeg-mcp-studio/issues"
+Documentation = "https://yubraaj11.github.io/ffmpeg-mcp-studio/"
 
 [project.scripts]
 ffmpeg-mcp-studio = "ffmpeg_mcp.main:main"

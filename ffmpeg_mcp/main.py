@@ -50,7 +50,7 @@ INSTRUCTIONS = (
 	f'Outputs are written under {PROCESSED_ROOT}.'
 )
 
-mcp = FastMCP(name='ffmpeg-mcp', version=__version__, instructions=INSTRUCTIONS)
+mcp = FastMCP(name='ffmpeg-mcp-studio', version=__version__, instructions=INSTRUCTIONS)
 
 mcp.tool(name_or_fn=extract_frames)
 mcp.tool(name_or_fn=extract_audio)
@@ -89,7 +89,7 @@ mcp.tool(name_or_fn=talking_head_reel)
 
 def main():
 	os.makedirs(PROCESSED_ROOT, exist_ok=True)
-	logger.info(f'ffmpeg-mcp {__version__} running; outputs in {PROCESSED_ROOT}')
+	logger.info(f'ffmpeg-mcp-studio {__version__} running; outputs in {PROCESSED_ROOT}')
 	mcp.run(transport='stdio')
 
 

@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.yubraaj11/ffmpeg-mcp",
-  "title": "ffmpeg-mcp Studio",
+  "title": "FFmpeg MCP Studio",
   "description": "AI video editor on FFmpeg: auto captions, Reels/Shorts/TikTok, beat-synced cuts, music, transitions.",
   "repository": {
-    "url": "https://github.com/yubraaj11/ffmpeg-mcp",
+    "url": "https://github.com/yubraaj11/ffmpeg-mcp-studio",
     "source": "github"
   },
   "version": "0.3.0",

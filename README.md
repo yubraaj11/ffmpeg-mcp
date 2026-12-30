@@ -1,34 +1,34 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/banner-dark.svg">
-  <img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/banner-light.svg" alt="ffmpeg-mcp: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp-studio/main/brand/banner-dark.svg">
+  <img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp-studio/main/brand/banner-light.svg" alt="ffmpeg-mcp-studio: AI video editor MCP server powered by FFmpeg. Install with uvx ffmpeg-mcp-studio" width="100%">
 </picture>
 
-# ffmpeg-mcp
+# ffmpeg-mcp-studio
 
 **The AI video editor for Claude, Cursor and every MCP client. Edit, caption and produce videos just by asking.**
 
-`ffmpeg-mcp` is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that turns **FFmpeg** into an AI video editing toolkit your LLM can drive. It covers **automatic captions and subtitles** (local speech-to-text with TinyASR or Whisper), **Instagram Reels, YouTube Shorts and TikTok** formatting, **beat-synced montages**, **jump cuts**, punch-in zooms, speed ramps, transitions, colour grading, background music with ducking, and **one-call video production** from raw clips to an upload-ready MP4. It also has the classic tools: clip, crop, scale, overlay, concatenate, extract frames and audio, and make GIFs. No command-line flags to memorize.
+`ffmpeg-mcp-studio` is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that turns **FFmpeg** into an AI video editing toolkit your LLM can drive. It covers **automatic captions and subtitles** (local speech-to-text with TinyASR or Whisper), **Instagram Reels, YouTube Shorts and TikTok** formatting, **beat-synced montages**, **jump cuts**, punch-in zooms, speed ramps, transitions, colour grading, background music with ducking, and **one-call video production** from raw clips to an upload-ready MP4. It also has the classic tools: clip, crop, scale, overlay, concatenate, extract frames and audio, and make GIFs. No command-line flags to memorize.
 
 ```bash
 uvx ffmpeg-mcp-studio   # that's it - add it to your MCP client (see Quick Start)
 ```
 
-📖 **Documentation: [yubraaj11.github.io/ffmpeg-mcp](https://yubraaj11.github.io/ffmpeg-mcp/)**
+📖 **Documentation: [yubraaj11.github.io/ffmpeg-mcp-studio](https://yubraaj11.github.io/ffmpeg-mcp-studio/)**
 
 [![PyPI](https://img.shields.io/pypi/v/ffmpeg-mcp-studio.svg)](https://pypi.org/project/ffmpeg-mcp-studio/)
-[![Docs](https://img.shields.io/badge/docs-mkdocs-2A7F3B.svg)](https://yubraaj11.github.io/ffmpeg-mcp/)
-[![CI](https://github.com/yubraaj11/ffmpeg-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/yubraaj11/ffmpeg-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/LICENSE)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-2A7F3B.svg)](https://yubraaj11.github.io/ffmpeg-mcp-studio/)
+[![CI](https://github.com/yubraaj11/ffmpeg-mcp-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/yubraaj11/ffmpeg-mcp-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-server-black.svg)](https://modelcontextprotocol.io)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
 [![FastMCP](https://img.shields.io/badge/built%20with-FastMCP-6E56CF.svg)](https://github.com/jlowin/fastmcp)
 [![FFmpeg](https://img.shields.io/badge/powered%20by-FFmpeg-007808.svg)](https://ffmpeg.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
-[![Stars](https://img.shields.io/github/stars/yubraaj11/ffmpeg-mcp?style=social)](https://github.com/yubraaj11/ffmpeg-mcp)
+[![Stars](https://img.shields.io/github/stars/yubraaj11/ffmpeg-mcp-studio?style=social)](https://github.com/yubraaj11/ffmpeg-mcp-studio)
 
-[![ffmpeg-mcp Studio MCP server](https://mcprush.com/badge/ffmpeg-mcp-studio/card.svg)](https://mcprush.com/to/ffmpeg-mcp-studio?ref=badge)
+[![FFmpeg MCP Studio MCP server](https://mcprush.com/badge/ffmpeg-mcp-studio/card.svg)](https://mcprush.com/to/ffmpeg-mcp-studio?ref=badge)
 
 </div>
 
@@ -36,9 +36,9 @@ uvx ffmpeg-mcp-studio   # that's it - add it to your MCP client (see Quick Start
 
 ---
 
-## ✨ Why ffmpeg-mcp?
+## ✨ Why ffmpeg-mcp-studio?
 
-FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp` hands that power to your AI assistant so you can say what you want in plain English:
+FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp-studio` hands that power to your AI assistant so you can say what you want in plain English:
 
 > *"Grab the first 10 seconds of `demo.mov`, scale it to 1080p, slap my logo in the top-right corner, and turn it into a GIF."*
 
@@ -64,11 +64,11 @@ FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp` hand
 
 ### Step-by-step guides
 
-- [Add captions to a video with Claude](https://yubraaj11.github.io/ffmpeg-mcp/guides/add-captions-to-video/)
-- [Convert landscape video to 9:16 for Reels, Shorts and TikTok](https://yubraaj11.github.io/ffmpeg-mcp/guides/landscape-to-vertical-video/)
-- [Remove silence from a video and make jump cuts](https://yubraaj11.github.io/ffmpeg-mcp/guides/remove-silence-from-video/)
-- [Make a beat-synced video montage with AI](https://yubraaj11.github.io/ffmpeg-mcp/guides/beat-synced-montage/)
-- [Edit a talking-head video into a Reel with AI](https://yubraaj11.github.io/ffmpeg-mcp/guides/edit-talking-head-video/)
+- [Add captions to a video with Claude](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/add-captions-to-video/)
+- [Convert landscape video to 9:16 for Reels, Shorts and TikTok](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/landscape-to-vertical-video/)
+- [Remove silence from a video and make jump cuts](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/remove-silence-from-video/)
+- [Make a beat-synced video montage with AI](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/beat-synced-montage/)
+- [Edit a talking-head video into a Reel with AI](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/edit-talking-head-video/)
 
 ---
 
@@ -140,7 +140,7 @@ Example `render_composition` spec:
 
 Times: clip `start`/`end` and `speed_ramp` are in source seconds; `zoom` is in seconds within the clip's output; text/image overlays are on the final timeline. Auto-generated transcripts are saved to the `transcripts/` folder in the output directory. Fix any misheard words in the JSON and pass it back as `captions.transcript_path`.
 
-> Text and captions are rendered with Pillow using the bundled [Montserrat](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/ffmpeg_mcp/assets/fonts/OFL.txt) font, so they work even on FFmpeg builds without `libass`/`freetype`. The first caption run downloads a TinyASR model (~30–40 MB per language group), or the Whisper model if you use that engine (~145 MB for `base`).
+> Text and captions are rendered with Pillow using the bundled [Montserrat](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/ffmpeg_mcp/assets/fonts/OFL.txt) font, so they work even on FFmpeg builds without `libass`/`freetype`. The first caption run downloads a TinyASR model (~30–40 MB per language group), or the Whisper model if you use that engine (~145 MB for `base`).
 
 ---
 
@@ -176,10 +176,10 @@ Add it to your MCP client:
 ```json
 {
   "mcpServers": {
-    "ffmpeg-mcp": {
+    "ffmpeg-mcp-studio": {
       "command": "uvx",
       "args": ["ffmpeg-mcp-studio"],
-      "env": { "FFMPEG_MCP_OUTPUT_DIR": "/Users/you/Movies/ffmpeg-mcp" }
+      "env": { "FFMPEG_MCP_OUTPUT_DIR": "/Users/you/Movies/ffmpeg-mcp-studio" }
     }
   }
 }
@@ -191,7 +191,7 @@ Add it to your MCP client:
 <summary><b>Claude Code</b></summary>
 
 ```bash
-claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
+claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio
 ```
 
 </details>
@@ -202,7 +202,7 @@ claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
 ```json
 {
   "mcpServers": {
-    "ffmpeg-mcp": {
+    "ffmpeg-mcp-studio": {
       "command": "uvx",
       "args": ["ffmpeg-mcp-studio"],
       "timeout": 600,
@@ -214,7 +214,7 @@ claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
 
 </details>
 
-To run the latest unreleased code straight from GitHub: `uvx --from git+https://github.com/yubraaj11/ffmpeg-mcp ffmpeg-mcp-studio`. You can also `pip install ffmpeg-mcp-studio` and run `ffmpeg-mcp-studio`.
+To run the latest unreleased code straight from GitHub: `uvx --from git+https://github.com/yubraaj11/ffmpeg-mcp-studio ffmpeg-mcp-studio`. You can also `pip install ffmpeg-mcp-studio` and run `ffmpeg-mcp-studio`.
 
 #### Speech-to-text: TinyASR or Whisper
 
@@ -226,22 +226,22 @@ uvx --from "ffmpeg-mcp-studio[whisper]" ffmpeg-mcp-studio
 pip install "ffmpeg-mcp-studio[whisper]"
 ```
 
-In an MCP client config, use `"args": ["--from", "ffmpeg-mcp-studio[whisper]", "ffmpeg-mcp-studio"]`. See [choosing an engine](https://yubraaj11.github.io/ffmpeg-mcp/getting-started/#speech-to-text-engines) for when each one is used.
+In an MCP client config, use `"args": ["--from", "ffmpeg-mcp-studio[whisper]", "ffmpeg-mcp-studio"]`. See [choosing an engine](https://yubraaj11.github.io/ffmpeg-mcp-studio/getting-started/#speech-to-text-engines) for when each one is used.
 
 ### Option B: run from source (for development)
 
 ```bash
-git clone https://github.com/yubraaj11/ffmpeg-mcp.git
-cd ffmpeg-mcp
+git clone https://github.com/yubraaj11/ffmpeg-mcp-studio.git
+cd ffmpeg-mcp-studio
 uv sync --frozen
 ```
 
 ```json
 {
   "mcpServers": {
-    "ffmpeg-mcp": {
+    "ffmpeg-mcp-studio": {
       "command": "uv",
-      "args": ["--directory", "/path/to/ffmpeg-mcp", "run", "ffmpeg-mcp-studio"]
+      "args": ["--directory", "/path/to/ffmpeg-mcp-studio", "run", "ffmpeg-mcp-studio"]
     }
   }
 }
@@ -264,8 +264,8 @@ uv sync --frozen
 | [PyPI: `ffmpeg-mcp-studio`](https://pypi.org/project/ffmpeg-mcp-studio/) | The package that `uvx ffmpeg-mcp-studio` downloads and runs |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ffmpeg-mcp) | `io.github.yubraaj11/ffmpeg-mcp`, which clients and directories discover servers from |
 | [mcprush](https://mcprush.com/to/ffmpeg-mcp-studio?ref=badge) | Directory listing |
-| [Documentation](https://yubraaj11.github.io/ffmpeg-mcp/) | Guides, tool reference and the full composition spec |
-| [GitHub](https://github.com/yubraaj11/ffmpeg-mcp) | Source code, issues and releases |
+| [Documentation](https://yubraaj11.github.io/ffmpeg-mcp-studio/) | Guides, tool reference and the full composition spec |
+| [GitHub](https://github.com/yubraaj11/ffmpeg-mcp-studio) | Source code, issues and releases |
 
 The config goes in your MCP client:
 
@@ -273,7 +273,7 @@ The config goes in your MCP client:
 | --- | --- |
 | Claude Desktop | `claude_desktop_config.json`: `~/Library/Application Support/Claude/` (macOS) or `%APPDATA%\Claude\` (Windows). Settings → Developer → Edit Config |
 | Cursor | `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for all projects |
-| Claude Code | `claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio` |
+| Claude Code | `claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio` |
 | Cline | Cline → MCP Servers → Configure → `cline_mcp_settings.json` |
 
 When the client starts, `uvx` fetches the package from PyPI into its cache (`~/.cache/uv`) and runs it locally. Your videos never leave your machine.
@@ -348,7 +348,7 @@ Contributions are very welcome! Adding a tool is roughly:
 2. Export it from `ffmpeg_mcp/services/__init__.py`.
 3. Register it in `main.py` with `mcp.tool(name_or_fn=your_tool)`.
 
-See the [contributing guide](https://yubraaj11.github.io/ffmpeg-mcp/contributing/) for the full setup, including how to preview the docs locally. Please run the linter and tests before opening a PR:
+See the [contributing guide](https://yubraaj11.github.io/ffmpeg-mcp-studio/contributing/) for the full setup, including how to preview the docs locally. Please run the linter and tests before opening a PR:
 
 ```bash
 uv run ruff check .
@@ -361,33 +361,33 @@ uv run pytest
 2. Merge to `main`, then tag: `git tag v0.2.0 && git push origin v0.2.0`.
 3. The **Release** workflow checks the versions match, builds, publishes to PyPI (using the `PYPI_API_TOKEN` secret) and then to the MCP Registry.
 
-Found a bug or have an idea? [Open an issue](https://github.com/yubraaj11/ffmpeg-mcp/issues) — and if this project saves you from another `ffmpeg` man-page dive, consider leaving a ⭐.
+Found a bug or have an idea? [Open an issue](https://github.com/yubraaj11/ffmpeg-mcp-studio/issues) — and if this project saves you from another `ffmpeg` man-page dive, consider leaving a ⭐.
 
 ---
 
 ## 🎨 Brand
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/logo-dark.svg">
-  <img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp/main/brand/logo-light.svg" alt="ffmpeg-mcp logo" width="280">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp-studio/main/brand/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/yubraaj11/ffmpeg-mcp-studio/main/brand/logo-light.svg" alt="ffmpeg-mcp-studio logo" width="340">
 </picture>
 
-Writing about or listing ffmpeg-mcp? Use the files in [`brand/`](https://github.com/yubraaj11/ffmpeg-mcp/tree/main/brand):
+Writing about or listing ffmpeg-mcp-studio? Use the files in [`brand/`](https://github.com/yubraaj11/ffmpeg-mcp-studio/tree/main/brand):
 
 | File | Use it for |
 | --- | --- |
-| [`logo-light.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/logo-light.svg) | Full logo on light backgrounds |
-| [`logo-dark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/logo-dark.svg) | Full logo on dark backgrounds |
-| [`mark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/mark.svg) | The mark on its own |
-| [`icon.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/icon.svg), [`icon-512.png`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/icon-512.png) | App icons and directory listings |
-| [`banner-light.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner-light.svg), [`banner-dark.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner-dark.svg) | Wide page headers, light and dark |
-| [`banner.svg`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.svg), [`banner.png`](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/brand/banner.png) | Link previews |
+| [`logo-light.svg`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/logo-light.svg) | Full logo on light backgrounds |
+| [`logo-dark.svg`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/logo-dark.svg) | Full logo on dark backgrounds |
+| [`mark.svg`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/mark.svg) | The mark on its own |
+| [`icon.svg`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/icon.svg), [`icon-512.png`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/icon-512.png) | App icons and directory listings |
+| [`banner-light.svg`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/banner-light.svg), [`banner-dark.svg`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/banner-dark.svg) | Wide page headers, light and dark |
+| [`banner.svg`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/banner.svg), [`banner.png`](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/brand/banner.png) | Link previews |
 
 ---
 
 ## 📄 License
 
-[MIT](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/LICENSE). The bundled Montserrat font is licensed under the [SIL Open Font License](https://github.com/yubraaj11/ffmpeg-mcp/blob/main/ffmpeg_mcp/assets/fonts/OFL.txt).
+[MIT](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/LICENSE). The bundled Montserrat font is licensed under the [SIL Open Font License](https://github.com/yubraaj11/ffmpeg-mcp-studio/blob/main/ffmpeg_mcp/assets/fonts/OFL.txt).
 
 ---
 

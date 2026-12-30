@@ -5,14 +5,14 @@ description: "Add animated, word-synced captions to a video by asking Claude or 
 
 # Add captions to a video with Claude
 
-Ask your AI assistant for captions, and `ffmpeg-mcp` transcribes the speech, times each word and burns the captions into the video. It all happens on your computer, so the video is never uploaded.
+Ask your AI assistant for captions, and `ffmpeg-mcp-studio` transcribes the speech, times each word and burns the captions into the video. It all happens on your computer, so the video is never uploaded.
 
 ## Before you start
 
 Install [FFmpeg](https://ffmpeg.org/download.html) and [uv](https://docs.astral.sh/uv/), then add the server to your client. In Claude Code:
 
 ```bash
-claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
+claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio
 ```
 
 For Claude Desktop, Cursor, Windsurf and Cline, see [Getting started](../getting-started.md#add-it-to-your-mcp-client).

@@ -1,6 +1,6 @@
 ---
 title: "Install the FFmpeg MCP server in Claude, Cursor or Cline"
-description: "Set up ffmpeg-mcp in Claude Desktop, Claude Code, Cursor, Windsurf or Cline with one uvx command, then edit videos by asking. Runs on macOS, Linux and Windows."
+description: "Set up ffmpeg-mcp-studio in Claude Desktop, Claude Code, Cursor, Windsurf or Cline with one uvx command, then edit videos by asking. Runs on macOS, Linux and Windows."
 ---
 
 # Getting started
@@ -62,14 +62,14 @@ ffmpeg-mcp-studio
 To upgrade later, run `uvx ffmpeg-mcp-studio@latest` once (or `pip install -U ffmpeg-mcp-studio`). To run unreleased code from GitHub:
 
 ```bash
-uvx --from git+https://github.com/yubraaj11/ffmpeg-mcp ffmpeg-mcp-studio
+uvx --from git+https://github.com/yubraaj11/ffmpeg-mcp-studio ffmpeg-mcp-studio
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/yubraaj11/ffmpeg-mcp.git
-cd ffmpeg-mcp
+git clone https://github.com/yubraaj11/ffmpeg-mcp-studio.git
+cd ffmpeg-mcp-studio
 uv sync --frozen
 ```
 
@@ -80,10 +80,10 @@ uv sync --frozen
     ```json
     {
       "mcpServers": {
-        "ffmpeg-mcp": {
+        "ffmpeg-mcp-studio": {
           "command": "uvx",
           "args": ["ffmpeg-mcp-studio"],
-          "env": { "FFMPEG_MCP_OUTPUT_DIR": "/Users/you/Movies/ffmpeg-mcp" }
+          "env": { "FFMPEG_MCP_OUTPUT_DIR": "/Users/you/Movies/ffmpeg-mcp-studio" }
         }
       }
     }
@@ -92,7 +92,7 @@ uv sync --frozen
 === "Claude Code"
 
     ```bash
-    claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
+    claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio
     ```
 
 === "Cline"
@@ -100,7 +100,7 @@ uv sync --frozen
     ```json
     {
       "mcpServers": {
-        "ffmpeg-mcp": {
+        "ffmpeg-mcp-studio": {
           "command": "uvx",
           "args": ["ffmpeg-mcp-studio"],
           "timeout": 600,
@@ -115,9 +115,9 @@ uv sync --frozen
     ```json
     {
       "mcpServers": {
-        "ffmpeg-mcp": {
+        "ffmpeg-mcp-studio": {
           "command": "uv",
-          "args": ["--directory", "/path/to/ffmpeg-mcp", "run", "ffmpeg-mcp-studio"]
+          "args": ["--directory", "/path/to/ffmpeg-mcp-studio", "run", "ffmpeg-mcp-studio"]
         }
       }
     }
@@ -129,7 +129,7 @@ Where each client keeps its config:
 | --- | --- |
 | Claude Desktop | `claude_desktop_config.json` in `~/Library/Application Support/Claude/` (macOS) or `%APPDATA%\Claude\` (Windows). Settings → Developer → Edit Config |
 | Cursor | `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for all projects |
-| Claude Code | `claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio` |
+| Claude Code | `claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio` |
 | Cline | Cline → MCP Servers → Configure → `cline_mcp_settings.json` |
 
 !!! tip "Long renders"

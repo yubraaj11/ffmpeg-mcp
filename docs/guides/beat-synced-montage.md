@@ -5,14 +5,14 @@ description: "Cut video clips and photos to the beat of a song by asking Claude 
 
 # Make a beat-synced montage
 
-Give your AI assistant a folder of clips and a song, and `ffmpeg-mcp` cuts between them on the beat. It detects the beats and renders the video on your computer.
+Give your AI assistant a folder of clips and a song, and `ffmpeg-mcp-studio` cuts between them on the beat. It detects the beats and renders the video on your computer.
 
 ## Before you start
 
 Install [FFmpeg](https://ffmpeg.org/download.html) and [uv](https://docs.astral.sh/uv/), then add the server to your client. In Claude Code:
 
 ```bash
-claude mcp add ffmpeg-mcp -- uvx ffmpeg-mcp-studio
+claude mcp add ffmpeg-mcp-studio -- uvx ffmpeg-mcp-studio
 ```
 
 For Claude Desktop, Cursor, Windsurf and Cline, see [Getting started](../getting-started.md#add-it-to-your-mcp-client).
