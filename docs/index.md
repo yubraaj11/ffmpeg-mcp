@@ -1,9 +1,11 @@
 ---
+title: "AI video editor MCP server for Claude and Cursor"
+description: "Free, open-source MCP server that lets Claude, Cursor and other AI assistants edit video with FFmpeg: captions, Reels, Shorts, jump cuts and montages, all run locally."
 hide:
   - toc
 ---
 
-# ffmpeg-mcp { .fm-sr-only }
+# AI video editor for Claude, Cursor and any MCP client
 
 <div class="fm-home" markdown>
 
@@ -44,6 +46,14 @@ The model picks the right tools and calls them in order. Each tool is a small, v
 | [Basic FFmpeg tools](tools/basic.md) | 12 | Probing, clipping, cropping, scaling, overlays, concatenation, GIFs, frames and audio |
 | [Creator editing tools](tools/creator.md) | 12 | Reframing, captions, titles, zooms, speed ramps, colour, music, beats, jump cuts, platform export |
 | [Full video production](tools/production.md) | 5 | A declarative timeline renderer and one-call presets for Reels, montages and talking-head videos |
+
+## Guides
+
+- [Add captions to a video](guides/add-captions-to-video.md)
+- [Turn a landscape video into a Reel, Short or TikTok](guides/landscape-to-vertical-video.md)
+- [Remove silences and make jump cuts](guides/remove-silence-from-video.md)
+- [Make a beat-synced montage](guides/beat-synced-montage.md)
+- [Edit a talking-head video](guides/edit-talking-head-video.md)
 
 ## Use cases
 

@@ -1,3 +1,8 @@
+---
+title: "Make Reels, montages and talking-head videos"
+description: "One-call MCP tools that turn raw clips into a finished Reel, beat-synced montage or captioned talking-head video, rendered locally with FFmpeg."
+---
+
 # Full video production
 
 These tools produce a finished video from several inputs. The three presets build a [composition](../composition.md) for you and render it. All of them accept `dry_run=true`, which returns the resolved timeline without rendering, so the model can check timing first.

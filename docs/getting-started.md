@@ -1,3 +1,8 @@
+---
+title: "Install the FFmpeg MCP server in Claude, Cursor or Cline"
+description: "Set up ffmpeg-mcp in Claude Desktop, Claude Code, Cursor, Windsurf or Cline with one uvx command, then edit videos by asking. Runs on macOS, Linux and Windows."
+---
+
 # Getting started
 
 ## Requirements

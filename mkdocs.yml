@@ -45,6 +45,12 @@ theme:
 nav:
   - Home: index.md
   - Getting started: getting-started.md
+  - Guides:
+      - Add captions to a video: guides/add-captions-to-video.md
+      - Landscape to vertical: guides/landscape-to-vertical-video.md
+      - Remove silences: guides/remove-silence-from-video.md
+      - Beat-synced montage: guides/beat-synced-montage.md
+      - Talking-head videos: guides/edit-talking-head-video.md
   - Tools:
       - Overview: tools/index.md
       - Basic FFmpeg tools: tools/basic.md

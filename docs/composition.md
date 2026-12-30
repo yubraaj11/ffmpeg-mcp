@@ -1,3 +1,8 @@
+---
+title: "JSON video timeline reference"
+description: "Every field of the render_composition timeline: clips, speed ramps, zooms, transitions, captions, text overlays, music and platform export, rendered with FFmpeg."
+---
+
 # Composition reference
 
 `render_composition` takes one JSON object describing the whole edit and renders it in stages:
