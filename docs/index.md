@@ -22,7 +22,7 @@ The project is **ffmpeg-mcp**; the package on PyPI is **[`ffmpeg-mcp-studio`](ht
 
 `ffmpeg-mcp` is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that turns **FFmpeg** into a video editing toolkit your LLM can drive.
 
-- **Captions, locally.** Word-synced karaoke captions and `.srt` subtitles, transcribed on your machine with Whisper.
+- **Captions, locally.** Word-synced karaoke captions and `.srt` subtitles, transcribed on your machine with TinyASR or [optional Whisper](getting-started.md#speech-to-text-engines).
 - **Reels, Shorts, TikTok.** Reframe to 9:16, 1:1 or 4:5 and export upload-ready files at −14 LUFS.
 - **Beat-synced edits.** Cut on the beat, with pulse zooms on downbeats and music that ducks under speech.
 - **One-call production.** A JSON timeline, or a single preset call, turns raw clips into a finished MP4.

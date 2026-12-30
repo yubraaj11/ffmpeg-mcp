@@ -6,8 +6,8 @@ Each tool applies one effect to one file. They share their filter code with the 
 | --- | --- | --- |
 | `reframe_video` | Convert to 9:16, 1:1, 4:5 or 16:9 | `target_format`, `mode` (`crop` / `blur_fill` / `pad`), `focus_x?`, `focus_y?` |
 | `add_text_overlay` | Styled, auto-wrapped title or label with an animation | `text`, `start_time`, `duration?`, `style`, `position`, `animation` |
-| `transcribe_audio` | Local speech-to-text with word timestamps, saved as `.json` and `.srt` | `input_media_path`, `model_size="base"`, `language?` |
-| `add_captions` | Burned-in, word-synced captions | `style`, `mode`, `words_per_line`, `position`, `transcript_path?` |
+| `transcribe_audio` | Local speech-to-text with word timestamps, saved as `.json` and `.srt` | `input_media_path`, `engine="auto"`, `model_size?`, `language?` |
+| `add_captions` | Burned-in, word-synced captions | `style`, `mode`, `words_per_line`, `position`, `transcript_path?`, `engine="auto"`, `model_size?`, `language?` |
 | `change_speed` | Constant speed, slow-motion segments or gradual ramps, pitch preserved | `speed?` or `speed_ramp: [{start, end, speed \| speed_start + speed_end}]` |
 | `apply_zoom` | Punch-in zooms and a ken-burns push | `zooms: [{start, end, zoom, center_x, center_y, ease}]`, `ken_burns?` |
 | `apply_color_filter` | A colour look or a `.cube` LUT | `preset?`, `lut_path?`, `intensity` |
@@ -57,6 +57,8 @@ Animations: `none`, `fade`, `slide_up`, `slide_down`.
 
 !!! tip "Fixing misheard words"
     `add_captions` saves its transcript to `transcripts/` in the output folder. Correct the words in the `.json`, then pass it back as `transcript_path` to re-render without transcribing again.
+
+Speech is transcribed with TinyASR by default, or Whisper if you install it. See [Speech-to-text engines](../getting-started.md#speech-to-text-engines).
 
 Text and captions are drawn with Pillow using the bundled Montserrat font, so they work on FFmpeg builds without `libass` or `freetype`.
 

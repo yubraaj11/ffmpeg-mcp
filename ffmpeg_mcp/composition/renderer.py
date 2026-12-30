@@ -225,7 +225,7 @@ def finish(joined: str, comp: Composition, timeline: dict, work_dir: str, out_pa
 		if cap.transcript_path:
 			words = load_words(cap.transcript_path)
 		else:
-			result = transcribe(joined, work_dir, model_size=cap.model_size, language=cap.language)
+			result = transcribe(joined, work_dir, engine=cap.engine, model_size=cap.model_size, language=cap.language)
 			words = result['words']
 			transcript_file = output_path('transcripts', None, 'composition_transcript', '.json')
 			with open(transcript_file, 'w', encoding='utf-8') as f:
