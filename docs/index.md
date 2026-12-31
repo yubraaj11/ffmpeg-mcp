@@ -41,7 +41,7 @@ The model picks the right tools and calls them in order. Each tool is a small, v
 
 | Group | Tools | Use it for |
 | --- | --- | --- |
-| [Basic FFmpeg tools](tools/basic.md) | 12 | Probing, clipping, cropping, scaling, overlays, concatenation, GIFs, frames and audio |
+| [Basic FFmpeg tools](tools/basic.md) | 13 | Probing, clipping, cropping, scaling, overlays, concatenation, GIFs, frames and audio |
 | [Creator editing tools](tools/creator.md) | 12 | Reframing, captions, titles, zooms, speed ramps, colour, music, beats, jump cuts, platform export |
 | [Full video production](tools/production.md) | 5 | A declarative timeline renderer and one-call presets for Reels, montages and talking-head videos |
 
@@ -52,6 +52,7 @@ The model picks the right tools and calls them in order. Each tool is a small, v
 - [Remove silences and make jump cuts](guides/remove-silence-from-video.md)
 - [Make a beat-synced montage](guides/beat-synced-montage.md)
 - [Edit a talking-head video](guides/edit-talking-head-video.md)
+- [Cut and join video without re-encoding](guides/cut-video-without-re-encoding.md)
 
 ## Use cases
 

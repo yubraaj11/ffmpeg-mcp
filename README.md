@@ -47,7 +47,7 @@ FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp-studi
 - 🗣️ **Natural-language video editing** — works in any MCP client (Claude Desktop, Cursor, Cline, …)
 - 🎞️ **Creator editing** — Reels/Shorts reframing, word-by-word animated captions, titles, punch-in zooms, speed ramps, beat-synced cuts, jump cuts, colour looks and ducked music
 - 🎬 **Full video production** — one declarative timeline (or a one-call preset) renders a finished, upload-ready video
-- 🧱 **29 focused tools** — composable building blocks instead of one giant black box
+- 🧱 **30 focused tools** — composable building blocks instead of one giant black box
 - ✅ **Input validation built in** — paths are checked for existence, emptiness, and validity before FFmpeg runs
 - 🧩 **Hackable** — add a new tool by writing one function and registering it
 
@@ -69,6 +69,7 @@ FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp-studi
 - [Remove silence from a video and make jump cuts](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/remove-silence-from-video/)
 - [Make a beat-synced video montage with AI](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/beat-synced-montage/)
 - [Edit a talking-head video into a Reel with AI](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/edit-talking-head-video/)
+- [Cut and join video without re-encoding](https://yubraaj11.github.io/ffmpeg-mcp-studio/guides/cut-video-without-re-encoding/)
 
 ---
 
@@ -82,6 +83,7 @@ FFmpeg is incredibly powerful and incredibly hard to remember. `ffmpeg-mcp-studi
 | `scale_video` | Upscale to `1080p` / `2k` / `4k`, aspect-preserving | `input_video_path`, `resolution="1080p"` |
 | `crop_video` | Crop to a region | `input_video_path`, `width`, `height`, `x_offset`, `y_offset`, `safe_crop` |
 | `clip_video` | Cut a sub-clip by start + duration | `input_video_path`, `start_timestamp`, `duration` |
+| `lossless_cut` | Keep several parts of a video and join them without re-encoding; keeps MKV, all tracks and chapters. Cuts start on keyframes | `input_video_path`, `segments: [{start, end}]`, `output_filename?` |
 | `make_gif` | Turn a segment into an optimized GIF | `input_video_path`, `start_timestamp`, `duration` |
 | `overlay_image` | Composite an image (logo/watermark) with timing & opacity | `input_video_path`, `overlay_image_path`, `positioning`, `opacity`, `start_time`, `duration` |
 | `overlays_video` | Overlay a (looping) video onto another | `input_video_path`, `overlay_video_path`, `positioning`, `scale` |
