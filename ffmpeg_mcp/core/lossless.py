@@ -35,20 +35,18 @@ def probe(path: str) -> dict:
 	return json.loads(_run(args, 'probing'))
 
 
-def start_time(info: dict) -> float:
-	"""ffmpeg counts seek positions from here; some files, such as .ts, do not begin at zero."""
-	return float(info['format'].get('start_time') or 0)
-
-
-def read_packets(path: str, stream_index: int, origin: float) -> list[tuple[float, bool]]:
+def read_packets(path: str, stream_index: int) -> tuple[list[tuple[float, bool]], float]:
 	"""
-	(time, is_keyframe) of every video packet, in decode order, with times counted from `origin`.
+	(time, is_keyframe) of every video packet, in decode order, and the timestamp of the first picture.
 
-	Reads packet headers only, nothing is decoded.
+	Times count from the first picture. Sound often begins a few milliseconds earlier, and counting from there
+	would push a cut that was asked for exactly on a keyframe back to the previous one. Nothing is decoded.
 	"""
 	args = ['ffprobe', '-v', 'error', '-select_streams', str(stream_index), '-show_entries', 'packet=pts_time,flags', '-of', 'json', path]
-	packets = json.loads(_run(args, 'reading keyframes')).get('packets', [])
-	return [(float(p['pts_time']) - origin, 'K' in p.get('flags', '')) for p in packets if 'pts_time' in p]
+	found = json.loads(_run(args, 'reading keyframes')).get('packets', [])
+	packets = [(float(p['pts_time']), 'K' in p.get('flags', '')) for p in found if 'pts_time' in p]
+	origin = min((t for t, _ in packets), default=0.0)
+	return [(t - origin, key) for t, key in packets], origin
 
 
 def whole_frames(packets: list[tuple[float, bool]], start: float, end: float) -> tuple[int, int, float]:
@@ -88,7 +86,7 @@ def plan_parts(segments: list[tuple[float, float]], keyframes: list[float]) -> t
 	owners: list[int] = []
 	previous_end = None
 	for start, end in segments:
-		i = max(0, bisect_right(keyframes, start + 1e-3) - 1)
+		i = max(0, bisect_right(keyframes, start + 5e-3) - 1)
 		key = keyframes[i]
 		if previous_end is not None and start >= previous_end - 1e-3 and key < previous_end:
 			parts[-1].end = end
@@ -132,7 +130,9 @@ def _write_chapters(chapters: list[tuple[float, float, str]], path: str) -> None
 			)
 
 
-def copy_parts(source: str, info: dict, packets: list[tuple[float, bool]], parts: list[Part], work_dir: str, out_path: str) -> None:
+def copy_parts(
+	source: str, info: dict, packets: list[tuple[float, bool]], origin: float, parts: list[Part], work_dir: str, out_path: str
+) -> None:
 	"""Copy the parts of `source` into one file with all video, audio and subtitle tracks, chapters and tags."""
 	kept = [
 		s
@@ -143,12 +143,13 @@ def copy_parts(source: str, info: dict, packets: list[tuple[float, bool]], parts
 	video = next(i for i, s in enumerate(kept) if s['codec_type'] == 'video')
 	ext = os.path.splitext(source)[1]
 	base = ['ffmpeg', '-hide_banner', '-v', 'error', '-y']
+	lead = origin - float(info['format'].get('start_time') or 0)  # ffmpeg counts seek positions from the container's start
 	playlist, expected = ['ffconcat version 1.0'], 0
 	for i, part in enumerate(parts):
 		name = f'part_{i:04d}{ext}'
 		count, frames, part.end = whole_frames(packets, part.start, part.end)
 		expected += frames
-		args = ['-ss', f'{part.seek:.6f}', '-i', source, '-t', f'{part.end - part.seek:.6f}', *maps, '-c', 'copy']
+		args = ['-ss', f'{part.seek + lead:.6f}', '-i', source, '-t', f'{part.end - part.seek:.6f}', *maps, '-c', 'copy']
 		# Packets stored next to the keyframe can belong before it; drop those, and the video after its last frame.
 		# (-frames would end the other tracks early too.)
 		early = f'lt(pts*tb,{part.start - part.seek - 0.0005:.6f})'
@@ -167,7 +168,7 @@ def copy_parts(source: str, info: dict, packets: list[tuple[float, bool]], parts
 	list_path, chapter_path = os.path.join(work_dir, 'parts.ffconcat'), os.path.join(work_dir, 'chapters.txt')
 	with open(list_path, 'w', encoding='utf-8') as f:
 		f.write('\n'.join(playlist) + '\n')
-	_write_chapters(remap_chapters(info.get('chapters', []), parts, start_time(info)), chapter_path)
+	_write_chapters(remap_chapters(info.get('chapters', []), parts, origin), chapter_path)
 
 	args = ['-f', 'concat', '-i', list_path, '-i', source, '-f', 'ffmetadata', '-i', chapter_path, '-map', '0', '-map', '1:t?']
 	args += ['-c', 'copy', '-map_metadata', '1', '-map_chapters', '2']

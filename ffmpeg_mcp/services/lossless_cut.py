@@ -2,7 +2,7 @@ import os
 
 from pydantic import BaseModel, Field
 
-from ffmpeg_mcp.core.lossless import copy_parts, plan_parts, probe, read_packets, remux_to_mkv, start_time
+from ffmpeg_mcp.core.lossless import copy_parts, plan_parts, probe, read_packets, remux_to_mkv
 from ffmpeg_mcp.core.paths import job_dir, output_path
 from ffmpeg_mcp.core.runner import success, tool_errors
 from ffmpeg_mcp.utils import validate_input_video_path
@@ -60,13 +60,13 @@ def lossless_cut(input_video_path: str, segments: list[CutSegment], output_filen
 		)
 		if video is None:
 			raise ValueError('The file has no video stream')
-		packets = read_packets(source, video['index'], start_time(info))
+		packets, origin = read_packets(source, video['index'])
 		keyframes = sorted(t for t, key in packets if key)
 		if not keyframes:
 			raise ValueError('No keyframes found, so the video cannot be cut without re-encoding')
 		parts, owners = plan_parts(cuts, keyframes)
 		out = output_path('lossless_cuts', output_filename, f'{stem}_cut', ext)
-		copy_parts(source, info, packets, parts, work, out)
+		copy_parts(source, info, packets, origin, parts, work, out)
 
 	report = []
 	for i, ((start, end), owner) in enumerate(zip(cuts, owners)):

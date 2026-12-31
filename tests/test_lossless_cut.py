@@ -142,6 +142,16 @@ def test_gap_without_keyframe_is_not_repeated(recording):
 	assert len(result) == len(set(result))
 
 
+def test_cut_on_a_keyframe_when_sound_starts_first(recording, tmp_path):
+	source = str(tmp_path / 'late_video.mkv')
+	inputs = ['-itsoffset', '0.05', '-i', recording['mkv'], '-i', recording['mkv']]
+	subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-map', '0:v', '-map', '1:a', '-c', 'copy', source], check=True)
+	data = parse(lossless_cut(source, [{'start': 4, 'end': 6}, {'start': 20, 'end': 22}]))
+	assert [s['actual_start'] for s in data['segments']] == pytest.approx([4, 20], abs=0.005)
+	original = frames(source)
+	assert frames(data['output_path']) == original[120:180] + original[600:660]
+
+
 def test_mpegts_and_attachments(recording, tmp_path):
 	ts, mkv, font = str(tmp_path / 'r.ts'), str(tmp_path / 'r.mkv'), tmp_path / 'font.ttf'
 	font.write_bytes(b'not really a font')
