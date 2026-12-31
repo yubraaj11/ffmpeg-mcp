@@ -15,6 +15,7 @@ Single operations on one or more files. `?` marks optional parameters.
 | `scale_video` | Upscale to `1080p`, `2k` or `4k`, keeping the aspect ratio | `input_video_path`, `resolution="1080p"` |
 | `crop_video` | Crop to a region | `input_video_path`, `width`, `height`, `x_offset`, `y_offset`, `safe_crop` |
 | `clip_video` | Cut a sub-clip by start time and duration | `input_video_path`, `start_timestamp`, `duration` |
+| `lossless_cut` | Keep several parts of a video and join them without re-encoding; keeps MKV, all tracks and chapters. Cuts start on keyframes | `input_video_path`, `segments: [{start, end}]`, `output_filename?` |
 | `make_gif` | Turn a segment into an optimized GIF | `input_video_path`, `start_timestamp`, `duration` |
 | `overlay_image` | Composite an image (logo, watermark) with timing and opacity | `input_video_path`, `overlay_image_path`, `positioning`, `opacity`, `start_time`, `duration` |
 | `overlays_video` | Overlay a looping video onto another | `input_video_path`, `overlay_video_path`, `positioning`, `scale` |

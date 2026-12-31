@@ -24,6 +24,7 @@ from ffmpeg_mcp.services import (
 	get_editing_capabilities,
 	get_normalized_clips,
 	get_video_metadata,
+	lossless_cut,
 	make_gif,
 	make_reel_from_clips,
 	overlay_image,
@@ -55,6 +56,7 @@ mcp = FastMCP(name='ffmpeg-mcp-studio', version=__version__, instructions=INSTRU
 mcp.tool(name_or_fn=extract_frames)
 mcp.tool(name_or_fn=extract_audio)
 mcp.tool(name_or_fn=clip_video)
+mcp.tool(name_or_fn=lossless_cut)
 mcp.tool(name_or_fn=crop_video)
 mcp.tool(name_or_fn=make_gif)
 mcp.tool(name_or_fn=concat_clips_with_transition)

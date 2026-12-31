@@ -51,6 +51,7 @@ nav:
       - Remove silences: guides/remove-silence-from-video.md
       - Beat-synced montage: guides/beat-synced-montage.md
       - Talking-head videos: guides/edit-talking-head-video.md
+      - Cut without re-encoding: guides/cut-video-without-re-encoding.md
   - Tools:
       - Overview: tools/index.md
       - Basic FFmpeg tools: tools/basic.md
